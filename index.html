@@ -1,0 +1,489 @@
+<html>
+<head>
+  <title>Conspiracy Theory Generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: #1a1a1a;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .logo {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      font-weight: bold;
+      text-shadow: 0 0 10px #ffff00, 0 0 20px #ffff00, 0 0 30px #ffff00;
+    }
+
+    .logo.game-theory {
+      color: #ffff00;
+      text-shadow: 0 0 10px #ffff00, 0 0 20px #ffff00, 0 0 30px #ffff00;
+    }
+
+    .logo.food-theory {
+      color: #ff4444;
+      text-shadow: 0 0 10px #ff4444, 0 0 20px #ff4444, 0 0 30px #ff4444;
+    }
+
+    .logo.film-theory {
+      color: #44ff44;
+      text-shadow: 0 0 10px #44ff44, 0 0 20px #44ff44, 0 0 30px #44ff44;
+    }
+
+    .logo.style-theory {
+      color: #44ffff;
+      text-shadow: 0 0 10px #44ffff, 0 0 20px #44ffff, 0 0 30px #44ffff;
+    }
+
+    input {
+      width: 80%;
+      padding: 10px;
+      font-size: 1.2em;
+      margin: 20px 0;
+      border: 2px solid #ffff00;
+      background: #2a2a2a;
+      color: white;
+      border-radius: 5px;
+      box-shadow: 0 0 10px #ffff00;
+    }
+
+    button {
+      background: #ffff00;
+      color: #000000;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1.2em;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 10px #ffff00, 0 0 20px #ffff00;
+      font-family: 'Bangers', cursive;
+      letter-spacing: 1px;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #ffff00, 0 0 30px #ffff00;
+    }
+
+    #theory-container {
+      margin-top: 20px;
+      padding: 20px;
+      background: #2a2a2a;
+      border-radius: 10px;
+      position: relative;
+      display: none;
+      box-shadow: 0 0 10px rgba(255, 255, 0, 0.3);
+      font-family: 'Roboto', sans-serif;
+      font-size: 1.1em;
+      line-height: 1.6;
+    }
+
+    .typing-effect {
+      white-space: pre-wrap;
+      overflow-wrap: break-word;
+    }
+
+    #theory-text {
+      text-align: left;
+    }
+
+    #theory-text br {
+      margin-bottom: 10px;
+    }
+
+    #theory-text ul {
+      list-style: disc;
+      padding-left: 20px;
+    }
+
+    #theory-text li::marker {
+      color: #ffff00;
+      margin-right: 8px;
+    }
+
+    .loading {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 20px 0;
+    }
+
+    .loading-dot {
+      width: 10px;
+      height: 10px;
+      margin: 0 5px;
+      background: #ffff00;
+      border-radius: 50%;
+      animation: loading 0.8s infinite;
+      box-shadow: 0 0 10px #ffff00;
+    }
+
+    .loading-dot:nth-child(2) { 
+      animation-delay: 0.2s; 
+    }
+    .loading-dot:nth-child(3) { 
+      animation-delay: 0.4s; 
+    }
+
+    @keyframes loading {
+      0%, 100% { 
+        transform: translateY(0);
+        box-shadow: 0 0 10px #ffff00;
+      }
+      50% { 
+        transform: translateY(-10px);
+        box-shadow: 0 0 20px #ffff00;
+      }
+    }
+
+    /* Add new styles for audio controls */
+    .audio-controls {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #2a2a2a;
+      padding: 10px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 0 10px rgba(255, 255, 0, 0.3);
+    }
+
+    .audio-controls button {
+      background: #ffff00;
+      color: black;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 0.9em;
+    }
+
+    .volume-slider {
+      width: 100px;
+      accent-color: #ffff00;
+    }
+
+    /* Add MatPat image styles */
+    .matpat-container {
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      width: 150px;
+      height: 150px;
+    }
+
+    .matpat-image {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    @keyframes talking {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .talking {
+      animation: talking 0.5s ease-in-out infinite;
+    }
+
+    /* Add length control styles */
+    .length-control {
+      margin: 10px 0;
+    }
+
+    .length-slider {
+      width: 50%;
+      vertical-align: middle;
+    }
+
+    /* Add channel selector styles */
+    .channel-selector {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin: 20px 0;
+    }
+
+    .channel-btn {
+      background: #2a2a2a;
+      color: white;
+      border: 2px solid;
+      padding: 10px 20px;
+      font-size: 1em;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+      font-family: 'Bangers', cursive;
+      letter-spacing: 1px;
+    }
+
+    .channel-btn.game-theory {
+      border-color: #ffff00;
+      box-shadow: 0 0 10px rgba(255, 255, 0, 0.3);
+    }
+
+    .channel-btn.food-theory {
+      border-color: #ff4444;
+      box-shadow: 0 0 10px rgba(255, 68, 68, 0.3);
+    }
+
+    .channel-btn.film-theory {
+      border-color: #44ff44;
+      box-shadow: 0 0 10px rgba(68, 255, 68, 0.3);
+    }
+
+    .channel-btn.style-theory {
+      border-color: #44ffff;
+      box-shadow: 0 0 10px rgba(68, 255, 255, 0.3);
+    }
+
+    .channel-btn.active {
+      background: currentColor;
+      color: black;
+      transform: scale(1.05);
+    }
+
+    /* Add celebration popup styles */
+    .celebration-popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(45deg, #ff6b6b, #ffd93d, #6bff6b, #6b6bff);
+      background-size: 400% 400%;
+      animation: gradient 15s ease infinite;
+      padding: 2em;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.3);
+      z-index: 1000;
+      text-align: center;
+      font-family: 'Bangers', cursive;
+      color: white;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .celebration-popup h2 {
+      font-size: 2.5em;
+      margin: 0;
+    }
+
+    .celebration-popup p {
+      font-size: 1.2em;
+      margin: 10px 0;
+    }
+
+    .celebration-close {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+      font-family: 'Bangers', cursive;
+      margin-top: 15px;
+      transition: all 0.3s ease;
+    }
+
+    .celebration-close:hover {
+      background: rgba(255,255,255,0.3);
+      transform: scale(1.05);
+    }
+
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Add birthday theme styles */
+    .theory-birthday {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .theory-birthday::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, 
+        rgba(255,107,107,0.1), 
+        rgba(255,217,61,0.1), 
+        rgba(107,255,107,0.1), 
+        rgba(107,107,255,0.1));
+      background-size: 400% 400%;
+      animation: gradient 15s ease infinite;
+      pointer-events: none;
+    }
+
+    /* Add image placeholder styles */
+    .theory-image {
+      width: 100%;
+      max-width: 512px;
+      height: auto;
+      margin: 20px auto;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(255, 255, 0, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .theory-image:hover {
+      transform: scale(1.02);
+    }
+
+    .theory-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    /* Add new animation styles */
+    .hammer-swing {
+      position: fixed;
+      width: 80px;
+      height: 80px;
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0;
+      transform-origin: 100% 100%;
+      transition: all 0.5s ease-out;
+    }
+
+    .hammer-swing.active {
+      animation: swingHammer 1s ease-out forwards;
+    }
+
+    @keyframes swingHammer {
+      0% {
+        transform: rotate(-45deg);
+        opacity: 1;
+      }
+      50% {
+        transform: rotate(45deg);
+      }
+      100% {
+        transform: rotate(0deg);
+        opacity: 0;
+      }
+    }
+
+    .theory-container-collapse {
+      animation: collapseBox 0.5s ease-out forwards;
+    }
+
+    @keyframes collapseBox {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+    }
+
+    .generate-new-btn {
+      display: none;
+      margin: 20px auto;
+      background: #ffff00;
+      color: black;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.3em;
+      cursor: pointer;
+      border-radius: 5px;
+      font-family: 'Bangers', cursive;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px rgba(255, 255, 0, 0.5);
+    }
+
+    .generate-new-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px rgba(255, 255, 0, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <div class="celebration-popup" id="celebrationPopup">
+    <h2>🎉 THANK YOU! 🎉</h2>
+    <p>We've reached 7.2K visits!</p>
+    <p>You're all AMAZING theorists!</p>
+    <button class="celebration-close" onclick="closeCelebration()">Let's Theorize!</button>
+  </div>
+  <div class="container">
+    <div class="logo game-theory">Conspiracy Theory Generator!</div>
+    
+    <!-- Replace channel selector with single button -->
+    <div class="channel-selector">
+      <button class="channel-btn game-theory">Conspiracy Theory</button>
+    </div>
+
+    <div class="api-settings">
+      <input type="password" id="api-key" placeholder="Enter OpenAI API Key (Optional: needed for real AI, otherwise uses mock data)" style="font-size: 0.9em; margin-bottom: 5px; border-color: #666; box-shadow: none;">
+    </div>
+    <input type="text" id="topic-input" placeholder="Enter any topic for a conspiracy theory...">
+    
+    <!-- Add length control -->
+    <div class="length-control">
+      <label for="length-slider">Theory Length:</label>
+      <input type="range" id="length-slider" min="200" max="2000" step="100" value="500" class="length-slider">
+      <span id="length-value">500 words</span>
+    </div>
+
+    <button onclick="generateTheory()">BUT HEY, THAT'S JUST A THEORY!</button>
+    
+    <div class="loading" id="loading" style="display: none;">
+      <div class="loading-dot"></div>
+      <div class="loading-dot"></div>
+      <div class="loading-dot"></div>
+    </div>
+
+    <div id="theory-container">
+      <div id="theory-text" class="typing-effect"></div>
+    </div>
+  </div>
+  
+  <!-- Replace MatPat image container with Alex style -->
+  <div class="matpat-container">
+    <img src="MatPat.png" class="matpat-image" id="alex">
+  </div>
+  
+  <!-- Add audio controls before the closing body tag -->
+  <div class="audio-controls">
+    <button id="toggleMusic">Play Music</button>
+    <input type="range" class="volume-slider" id="volumeControl" min="0" max="1" step="0.1" value="0.5">
+  </div>
+
+  <audio id="backgroundMusic" loop>
+    <source src="Manfred Minnich - No More (Remastered).mp3" type="audio/mpeg">
+  </audio>
+
+  <img src="IMG_2250.png" class="hammer-swing" id="hammer" alt="Theory Hammer">
+  <button id="generateNew" class="generate-new-btn">GENERATE NEW THEORY!</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+  <script type="module" src="main.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>

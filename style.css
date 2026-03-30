@@ -1,0 +1,85 @@
+.length-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 20px 0;
+  padding: 10px;
+  background: #2a2a2a;
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(255, 255, 0, 0.3);
+}
+
+.length-control label {
+  color: #ffff00;
+  font-weight: bold;
+  text-shadow: 0 0 5px #ffff00;
+}
+
+.length-slider {
+  width: 200px;
+  accent-color: #ffff00;
+  cursor: pointer;
+}
+
+#length-value {
+  min-width: 100px;
+  color: #ffff00;
+  font-weight: bold;
+  text-shadow: 0 0 5px #ffff00;
+}
+
+#theory-container {
+  position: relative;
+  padding-bottom: 60px;
+  max-height: 70vh;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  margin-bottom: 20px;
+}
+
+.continue-btn {
+  display: block;
+  margin: 20px auto;
+  position: sticky;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  background: #ffff00;
+  color: black;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1.1em;
+  cursor: pointer;
+  border-radius: 5px;
+  font-family: 'Bangers', cursive;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(255, 255, 0, 0.5);
+}
+
+.continue-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(255, 255, 0, 0.7);
+}
+
+.matpat-image.talking {
+  animation: talking 0.5s ease-in-out infinite;
+}
+
+@keyframes talking {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.logo.game-theory {
+  color: #ff0000;
+  text-shadow: 0 10px #ff0, 20px #ff0, 30px #ff;
+}
+
+.channel-btn.game-theory {
+  border-color: #ff0;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+  background: linear-gradient(45deg, #000, #222, #000);
+}
